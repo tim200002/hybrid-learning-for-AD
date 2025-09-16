@@ -1,1 +1,12 @@
-# hybrid-learning-for-AD
+# Exploring Scalable Hybrid Learning for Closed-Loop Autonomous Driving
+This repository contains the results of my master's thesis conducted at the scene understanding research group of Mercedes-Benz. You can find the written thesis [here](./report.pdf) and a corresponding presentation, summarizing the main results [here](./presentation.pdf).
+
+## Abstract
+Autonomous driving promises transformative impact, yet current approaches struggle with rare scenarios and limited real-world data. Instance-level simulation (bounding-box level) can generate diverse data without the perception gap inherent in sensor-level simulation.
+
+
+This thesis proposes the task of hybrid learning: improving perception-only models using extra instance-level data. We investigate architectures that learn from both domains during training but operate solely on perception data at test time. The goal is that extra instance data during training improves model performance at inference. Modular architectures with fixed interfaces that both data domains can represent are one potential approach. We focus particularly on E2E architectures. Their feature-based approach promises improved performance, but how to combine both domains is an open question.
+
+Inspired by recent successes in robotic foundation models and multi-modal representation learning, we investigate the idea of mixing for building hybrid learners. Separate encoder branches for instance and sensor data are processed by a shared planning component. During training, samples from either modality are randomly mixed, expecting that this leads to domain-invariant representation within the planner, enabling knowledge transfer from the extra instance data to the perception branch. We investigate whether mixing can successfully unlock hybrid learning and whether extra-inductive biases, such as a language model or feature alignment, can be beneficial.
+
+With a novel benchmark about improving performance at unprotected left turns, we demonstrate that hybrid learning is feasible when using modular architectures with pre-defined interfaces, improving success rates from 19% to 65%. Achieving hybrid learning in an E2E setting is more challenging. The mixing approach cannot achieve sufficient domain alignment. Feature alignment can be effective for aligning domains, leading to an improvement in success rate from 19% to 60% in a simplified setting. Integrating feature-alignment back into E2E does not improve performance despite aligned features.
